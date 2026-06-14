@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>অর্গানিকা — ১০০% খাঁটি ও ভেষজ সুপারফুড স্টোর</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #040d08;
+  --surface: #0a1f14;
+  --surface2: #0f2e1e80;
+  --surface3: #143d27;
+  --border: rgba(34, 197, 94, 0.08);
+  --border-bright: rgba(34, 197, 94, 0.18);
+  --text: #f0fdf4;
+  --muted: #86efac80;
+  --primary: #22c55e;
+  --primary-dark: #15803d;
+  --primary-glow: rgba(34, 197, 94, 0.25);
+  --accent: #10b981;
+  --accent-glow: rgba(16, 185, 129, 0.2);
+  --gold: #f59e0b;
+  --green: #22c55e;
+  --blue: #3b82f6;
+  --neon: #39ff14;
+  --neon-glow: rgba(57, 255, 20, 0.35);
+  --neon-soft: rgba(57, 255, 20, 0.12);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --nav-h: 65px;
+  --notice-h: 36px;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { font-family:'Hind Siliguri',sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; padding-bottom:90px; }
+
+::-webkit-scrollbar { width:6px; height:6px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background:var(--primary); border-radius:10px; }
+
+/* ── TICKER ── */
+.notice-bar {
+  background: linear-gradient(90deg, #166534, #065f46);
+  height:var(--notice-h); overflow:hidden;
+  position:sticky; top:0; z-index:1000; display:flex; align-items:center;
+}
+.ticker-inner { display:inline-flex; gap:72px; padding-left:100%; animation:ticker 35s linear infinite; white-space:nowrap; }
+.ticker-inner span { font-size:13px; font-weight:600; color:#fff; display:flex; align-items:center; gap:6px; }
+@keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-100%)} }
+
+/* ── HEADER ── */
+header {
+  background:rgba(4, 13, 8, 0.82); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+  height:var(--nav-h); padding:0 20px;
+  position:sticky; top:var(--notice-h); z-index:999;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
+.logo-wrap { display:flex; align-items:center; gap:12px; cursor:pointer; flex-shrink:0; }
+.logo-ring {
+  width:42px; height:42px; border-radius:50%;
+  background:linear-gradient(135deg, var(--primary), var(--gold));
+  display:flex; align-items:center; justify-content:center; font-size:20px;
+  box-shadow:0 0 20px var(--primary-glow);
+  animation: logoBreath 4s ease-in-out infinite;
+}
+@keyframes logoBreath {
+  0%,100% { box-shadow: 0 0 20px var(--primary-glow); }
+  50% { box-shadow: 0 0 36px rgba(34,197,94,0.55), 0 0 60px rgba(34,197,94,0.18); }
+}
+.logo-text { font-size:20px; font-weight:800; background:linear-gradient(90deg,var(--primary),#fff,var(--gold)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; letter-spacing:0.5px; }
+
+.header-right { display:flex; align-items:center; gap:8px; }
+.icon-btn {
+  background:var(--surface3); border:1px solid var(--border-bright); color:var(--text);
+  width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  cursor:pointer; font-size:16px; transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.icon-btn:hover { color:var(--neon); border-color:var(--neon); background:var(--neon-soft); transform:scale(1.1) rotate(15deg); box-shadow:0 0 15px var(--neon-glow); }
+
+/* 🧪 GLASSMORPHISM CART PILL */
+.cart-pill {
+  display:flex; align-items:center; gap:8px;
+  background: rgba(34, 197, 94, 0.15);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color:#fff; padding:9px 18px; border-radius:50px;
+  cursor:pointer; font-family:inherit; font-size:14px; font-weight:700;
+  transition:all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); 
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 4px 16px rgba(0,0,0,0.25);
+}
+.cart-pill:hover { 
+  transform:translateY(-3px) scale(1.04); 
+  background: rgba(34, 197, 94, 0.3);
+  border-color: rgba(34, 197, 94, 0.6);
+  box-shadow:0 0 25px rgba(34, 197, 94, 0.45); 
+}
+.badge {
+  background:var(--gold); color:#000; font-size:11px; font-weight:800;
+  min-width:20px; height:20px; border-radius:50px; padding:0 5px;
+  display:flex; align-items:center; justify-content:center;
+}
+.badge.pop { animation:badgePop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+@keyframes badgePop { 0%{transform:scale(1)} 50%{transform:scale(1.6)} 100%{transform:scale(1)} }
+
+/* ── SEARCH BAR ── */
+.search-slide {
+  background: rgba(4,13,8,0.97);
+  border-bottom: 1px solid rgba(57,255,20,0.12);
+  padding: 0 16px;
+  position: sticky; top: calc(var(--notice-h) + var(--nav-h));
+  z-index: 998;
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1), padding 0.35s ease, border-color 0.35s ease;
+}
+.search-slide.open {
+  max-height: 90px;
+  padding: 14px 16px;
+  border-bottom-color: rgba(57,255,20,0.28);
+}
+.neon-search-wrap { max-width: 540px; margin: 0 auto; position: relative; }
+.neon-search-ring {
+  position: absolute; inset: -3px; border-radius: 60px;
+  background: linear-gradient(90deg, var(--neon), #00e5ff, var(--neon), #b3ff00, var(--neon));
+  background-size: 300% 100%;
+  opacity: 0; transition: opacity 0.3s; filter: blur(6px); z-index: 0;
+  animation: neonRingRotate 3s linear infinite paused;
+}
+.search-slide.open .neon-search-ring { animation-play-state: running; }
+.neon-search-wrap:focus-within .neon-search-ring { opacity: 1; }
+@keyframes neonRingRotate { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+
+.neon-search-border {
+  position: absolute; inset: -1.5px; border-radius: 60px;
+  background: linear-gradient(90deg, rgba(57,255,20,0.7), rgba(0,229,255,0.5), rgba(57,255,20,0.7));
+  background-size: 200% 100%;
+  opacity: 0; z-index: 1; transition: opacity 0.3s;
+  animation: neonBorderSlide 2s linear infinite paused;
+}
+.neon-search-wrap:focus-within .neon-search-border { opacity: 1; animation-play-state: running; }
+@keyframes neonBorderSlide { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+
+.neon-search-inner {
+  position: relative; z-index: 2; display: flex; align-items: center;
+  background: rgba(10,31,20,0.95); border: 1px solid rgba(57,255,20,0.22);
+  border-radius: 60px; padding: 0 18px 0 50px; transition: border-color 0.3s, box-shadow 0.3s; backdrop-filter: blur(12px);
+}
+.neon-search-wrap:focus-within .neon-search-inner {
+  border-color: rgba(57,255,20,0.6);
+  box-shadow: 0 0 0 3px rgba(57,255,20,0.08), 0 0 24px rgba(57,255,20,0.18), inset 0 0 20px rgba(57,255,20,0.04);
+}
+.search-icon-wrap { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); z-index: 3; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; }
+.search-icon-svg { width: 20px; height: 20px; stroke: rgba(57,255,20,0.5); fill: none; stroke-width: 2; stroke-linecap: round; transition: stroke 0.3s, filter 0.3s; }
+.neon-search-wrap:focus-within .search-icon-svg { stroke: var(--neon); filter: drop-shadow(0 0 6px var(--neon)); animation: searchIconSpin 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+@keyframes searchIconSpin { 0% { transform: rotate(-20deg) scale(0.8); opacity:0; } 100% { transform: rotate(0deg) scale(1); opacity:1; } }
+
+.neon-search-input { width: 100%; padding: 13px 12px 13px 0; background: transparent; border: none; color: #e8fdf0; font-family: 'Hind Siliguri', sans-serif; font-size: 14px; font-weight: 500; outline: none; caret-color: var(--neon); }
+.neon-search-input::placeholder { color: rgba(166,243,192,0.45); }
+.neon-search-input:focus::placeholder { color: rgba(57,255,20,0.35); }
+.neon-search-inner::after { content: ''; position: absolute; inset: 0; border-radius: 60px; background: linear-gradient(180deg, rgba(57,255,20,0.03) 0%, transparent 50%); pointer-events: none; z-index: 0; }
+
+.search-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; justify-content: center; max-width: 540px; margin: 8px auto 0; }
+.search-tag {
+  background: rgba(57,255,20,0.06); border: 1px solid rgba(57,255,20,0.2); color: rgba(57,255,20,0.75);
+  font-size: 11px; font-weight: 600; padding: 3px 12px; border-radius: 50px; cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); user-select: none; letter-spacing: 0.3px;
+}
+.search-tag:hover { background: rgba(57,255,20,0.14); border-color: var(--neon); color: var(--neon); box-shadow: 0 0 12px rgba(57,255,20,0.4); transform: translateY(-2px); }
+
+.result-chip { display: none; align-items: center; gap: 5px; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); background: rgba(57,255,20,0.1); border: 1px solid rgba(57,255,20,0.25); color: var(--neon); font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 50px; pointer-events: none; z-index: 4; }
+.result-chip.show { display: flex; animation: chipFade 0.3s ease; }
+@keyframes chipFade { from { opacity:0; transform: translateY(-50%) scale(0.8); } to { opacity:1; transform: translateY(-50%) scale(1); } }
+
+/* ── HERO ── */
+.hero {
+  min-height:420px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:65px 20px 85px; position:relative; overflow:hidden;
+  background: radial-gradient(circle at 50% 90%, rgba(34, 197, 94, 0.18) 0%, transparent 60%), var(--bg);
+}
+.hero::before { content: ''; position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 80% 60% at 50% 110%, rgba(34,197,94,0.13) 0%, transparent 70%); animation: heroPulse 6s ease-in-out infinite; }
+@keyframes heroPulse { 0%,100% { opacity:1; transform:scaleX(1); } 50% { opacity:0.6; transform:scaleX(1.15); filter:brightness(1.07); } }
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(32px); filter: blur(3px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+@keyframes fadeInScale { from { opacity: 0; transform: scale(0.88); filter: blur(4px); } to { opacity: 1; transform: scale(1); filter: blur(0); } }
+
+.hero-content > * { opacity: 0; animation: fadeInUp 0.9s cubic-bezier(0.215,0.610,0.355,1) forwards; }
+.hero-content .hero-eyebrow { animation-delay: 0.08s; animation-name: fadeInScale; }
+.hero-content h1 { animation-delay: 0.22s; }
+.hero-content .hero-sub { animation-delay: 0.38s; }
+.hero-content .hero-ctas { animation-delay: 0.52s; }
+
+.hero-eyebrow { display:inline-flex; align-items:center; gap:6px; background:rgba(34, 197, 94, 0.08); border:1px solid rgba(34, 197, 94, 0.25); color:var(--primary); padding:6px 16px; border-radius:50px; font-size:13px; font-weight:600; letter-spacing:0.5px; margin-bottom:24px; backdrop-filter:blur(4px); }
+.hero-eyebrow-dot { width:6px; height:6px; border-radius:50%; background:var(--primary); animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.5)} }
+
+.hero h1 { font-size:clamp(32px,6vw,54px); font-weight:800; color:#fff; line-height:1.25; margin-bottom:18px; }
+.hero h1 em { font-style:normal; background:linear-gradient(90deg,var(--primary),#fff,var(--gold)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.hero-sub { font-size:16px; color:#a7f3d0; margin-bottom:34px; max-width:480px; line-height:1.6; }
+
+#heroCanvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; }
+.hero-content { position:relative; z-index:2; }
+
+/* ── BANNER ── */
+.tryon-banner {
+  margin: 0 20px 32px; padding: 24px; border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(10,31,20,0.8), rgba(20,61,39,0.6)); border: 1px solid rgba(34,197,94,0.2);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3); display:flex; flex-direction:column; align-items:center; text-align:center; gap:16px; position:relative; overflow:hidden;
+  animation: bannerEntrance 1s 0.7s cubic-bezier(0.215,0.610,0.355,1) both;
+}
+@keyframes bannerEntrance { from { opacity:0; transform: translateY(20px) scale(0.97); filter:blur(2px); } to { opacity:1; transform: translateY(0) scale(1); filter:blur(0); } }
+.tryon-banner::before { content:''; position:absolute; top:-50%; left:-50%; width:200%; height:200%; background:radial-gradient(circle, rgba(34,197,94,0.08) 0%, transparent 60%); pointer-events:none; }
+.tryon-tag { background:var(--gold); color:#000; font-size:11px; font-weight:800; padding:3px 10px; border-radius:50px; text-transform:uppercase; letter-spacing:0.5px; }
+.tryon-title { font-size:18px; font-weight:700; color:#fff; }
+.tryon-desc { font-size:13px; color:#a7f3d0; max-width:440px; line-height:1.5; }
+
+/* 🧪 GLASSMORPHISM TRYON BUTTON */
+.tryon-btn {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  color: var(--primary); border: 1px solid rgba(34, 197, 94, 0.3);
+  padding:10px 20px; border-radius:50px; font-family:inherit; font-size:13px; font-weight:700;
+  cursor:pointer; transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1); display:flex; align-items:center; gap:8px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 4px 12px rgba(0,0,0,0.2);
+}
+.tryon-btn:hover { 
+  background: rgba(34, 197, 94, 0.25); 
+  color: #fff; 
+  border-color: rgba(34, 197, 94, 0.6);
+  box-shadow: 0 0 20px rgba(34,197,94,0.4); 
+  transform:scale(1.05); 
+}
+
+/* ── TRUST STRIP ── */
+.trust-strip { background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:16px 20px; display:flex; justify-content:center; flex-wrap:wrap; }
+.trust-item { display:flex; align-items:center; gap:8px; padding:6px 24px; border-right:1px solid var(--border); font-size:13px; font-weight:500; color:#d1fae5; }
+.trust-item:last-child { border-right:none; }
+.trust-icon { font-size:18px; color:var(--gold); }
+
+/* ── CATEGORY PILLS ── */
+.cat-section { padding:32px 0 0; }
+.section-label { font-size:11px; color:var(--primary); font-weight:700; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:16px; padding:0 20px; }
+.cat-scroll { display:flex; gap:10px; overflow-x:auto; padding:0 20px 14px; scrollbar-width:none; }
+.cat-scroll::-webkit-scrollbar { display:none; }
+.cat-pill {
+  display:flex; align-items:center; gap:8px; flex-shrink:0;
+  background:var(--surface3); border:1px solid var(--border); color:#a7f3d0;
+  padding:10px 20px; border-radius:50px; cursor:pointer; font-family:inherit; font-size:14px; font-weight:600;
+  transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.cat-pill:hover { border-color:var(--primary); color:var(--text); background:rgba(34, 197, 94, 0.08); transform:translateY(-2px); box-shadow: 0 4px 12px rgba(34,197,94,0.15); }
+.cat-pill.active { background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:#fff; border-color:transparent; box-shadow:0 4px 14px var(--primary-glow); }
+
+/* ── PRODUCT GRID ── */
+.products-section { padding:20px 0 0; }
+.section-header { display:flex; align-items:center; justify-content:space-between; padding:8px 20px 18px; }
+.section-title { font-size:20px; font-weight:700; color:#fff; }
+.section-title span { color:var(--gold); }
+.sort-wrap { position:relative; }
+.sort-wrap select {
+  appearance:none; background:var(--surface3); border:1px solid var(--border);
+  color:#a7f3d0; padding:8px 32px 8px 14px; border-radius:10px;
+  font-family:inherit; font-size:13px; cursor:pointer; outline:none; transition: all 0.3s;
+}
+.sort-wrap select:hover { border-color: var(--primary); background: var(--surface2); }
+.sort-wrap::after { content:'↕'; position:absolute; right:12px; top:50%; transform:translateY(-50%); color:var(--primary); pointer-events:none; }
+
+.product-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:20px; padding:0 20px; }
+
+.product-card {
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  overflow:hidden; cursor:pointer; position:relative; display:flex; flex-direction:column;
+  opacity:0; transform:translateY(28px) scale(0.97);
+  transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s, box-shadow 0.3s;
+}
+.product-card.visible { opacity:1; transform:translateY(0) scale(1); }
+.product-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.65), 0 0 28px rgba(34,197,94,0.18);
+  transform: translateY(-8px) scale(1.012);
+}
+
+.card-img-wrap { position:relative; height:230px; overflow:hidden; background:#030a06; }
+.card-img { width:100%; height:100%; object-fit:cover; transition:transform 0.55s cubic-bezier(0.25,0.46,0.45,0.94); }
+.product-card:hover .card-img { transform:scale(1.1); }
+.card-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(4,13,8,0.65) 0%, transparent 60%); pointer-events:none; }
+
+.card-badge { position:absolute; top:12px; left:12px; z-index:4; background:linear-gradient(135deg,var(--gold),#d97706); color:#000; font-size:11px; font-weight:800; padding:4px 12px; border-radius:50px; animation: badgeBreathe 3s ease-in-out infinite; }
+@keyframes badgeBreathe { 0%,100% { box-shadow: 0 2px 8px rgba(245,158,11,0.3); } 50% { box-shadow: 0 4px 18px rgba(245,158,11,0.55); } }
+
+.discount-chip { position:absolute; bottom:12px; right:12px; z-index:4; background:var(--primary); color:#fff; font-size:11px; font-weight:800; padding:3px 10px; border-radius:6px; }
+.card-body { padding:16px; flex:1; display:flex; flex-direction:column; gap:8px; }
+.card-rating { display:flex; align-items:center; gap:4px; font-size:12px; color:var(--gold); }
+.card-rating .rev-count { color:#86efac; margin-left:2px; }
+.card-name { font-size:15px; font-weight:700; color:#fff; line-height:1.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:44px; transition:color 0.2s; }
+.product-card:hover .card-name { color:var(--primary); }
+.price-row { display:flex; align-items:baseline; gap:8px; margin-top:2px; }
+.card-price { font-size:22px; font-weight:800; color:var(--gold); }
+.card-old-price { font-size:14px; color:#86efac80; text-decoration:line-through; }
+
+.card-actions { display:flex; flex-direction:column; gap:8px; margin-top:auto; padding-top:12px; }
+.action-row-split { display:grid; grid-template-columns:1fr auto; gap:8px; }
+
+/* 🧪 GLASSMORPHISM CARD ACCESSORY BUTTONS */
+.btn-cart {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text); padding: 12px; border-radius: var(--radius-sm);
+  cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 700;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; align-items: center; justify-content: center; gap: 6px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 4px 10px rgba(0,0,0,0.15);
+}
+.btn-cart:hover { 
+  border-color: var(--primary); 
+  color: #fff; 
+  background: rgba(34, 197, 94, 0.18); 
+  transform: translateY(-2px); 
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.35); 
+}
+
+.btn-eye {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text); padding: 12px 14px; border-radius: var(--radius-sm); 
+  cursor: pointer; font-size: 15px; 
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+}
+.btn-eye:hover { 
+  background: rgba(255, 255, 255, 0.12); 
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: scale(1.08); 
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2); 
+}
+
+/* ── GLASSMORPHISM AMBER ORDER NOW BUTTON ── */
+.btn-order-now {
+  background: rgba(245, 158, 11, 0.15);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: var(--gold); padding: 13px; border-radius: var(--radius-sm);
+  cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 800;
+  position: relative; overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; align-items: center; justify-content: center; gap: 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+.btn-order-now::after {
+  content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.25) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-28deg); animation: buttonShine 3.5s infinite ease-in-out;
+}
+@keyframes buttonShine { 0% { left: -100% } 25%, 100% { left: 130% } }
+.btn-order-now:hover { 
+  transform: translateY(-3px) scale(1.02); 
+  background: rgba(245, 158, 11, 0.3);
+  border-color: rgba(245, 158, 11, 0.6);
+  color: #fff;
+  box-shadow: 0 0 25px rgba(245, 158, 11, 0.45); 
+}
+
+/* ── MODAL ── */
+.overlay { position:fixed; inset:0; background:rgba(3,7,18,0.92); backdrop-filter:blur(18px); z-index:2000; display:flex; align-items:center; justify-content:center; padding:16px; visibility:hidden; opacity:0; transition:all 0.3s; }
+.overlay.open { visibility:visible; opacity:1; }
+.modal-box { background:var(--surface); border:1px solid var(--border-bright); border-radius:24px; max-width:680px; width:100%; max-height:92vh; overflow-y:auto; position:relative; transform:scale(0.82) translateY(36px); transition:transform 0.45s cubic-bezier(0.34,1.56,0.64,1); }
+.overlay.open .modal-box { transform:scale(1) translateY(0); }
+.modal-close { position:absolute; top:14px; right:14px; z-index:5; background:var(--surface3); border:1px solid var(--border); color:#a7f3d0; width:34px; height:34px; border-radius:50%; font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.25s; }
+.modal-close:hover { background:#ef4444; color:#fff; border-color:#ef4444; transform:rotate(90deg) scale(1.1); }
+
+.modal-main-img { width:100%; height:300px; object-fit:cover; border-radius:24px 24px 0 0; transition:filter 0.3s; }
+.modal-thumbs { display:flex; gap:8px; padding:12px 16px; overflow-x:auto; scrollbar-width:none; }
+.thumb { width:68px; height:68px; border-radius:12px; object-fit:cover; cursor:pointer; flex-shrink:0; border:2px solid var(--border); transition:all 0.2s; }
+.thumb.active, .thumb:hover { border-color:var(--primary); transform:scale(1.06); }
+
+.modal-body { padding:20px 24px 32px; }
+.pill-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+.pill { display:inline-flex; align-items:center; gap:5px; padding:5px 14px; border-radius:50px; font-size:12px; font-weight:600; }
+.pill-cod { background:rgba(34,197,94,0.1); border:1px solid rgba(34,197,94,0.25); color:var(--primary); }
+.pill-delivery { background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.25); color:var(--gold); }
+.pill-return { background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.25); color:var(--blue); }
+
+.modal-title { font-size:22px; font-weight:800; color:#fff; margin-bottom:6px; line-height:1.35; }
+.modal-rating { display:flex; align-items:center; gap:6px; font-size:13px; color:#86efac; margin-bottom:16px; }
+.stars { color:var(--gold); font-size:15px; }
+
+.desc-box { background:var(--surface3); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:16px; }
+.box-label { font-size:11px; color:var(--primary); text-transform:uppercase; letter-spacing:1.2px; font-weight:700; margin-bottom:8px; }
+.desc-text { font-size:14px; color:#d1fae5; line-height:1.7; }
+
+.ai-box { border-radius:16px; padding:16px; margin-bottom:16px; background:linear-gradient(135deg,rgba(34,197,94,0.06),rgba(245,158,11,0.02)); border:1px solid rgba(34,197,94,0.2); position:relative; overflow:hidden; }
+.ai-header { display:flex; align-items:center; gap:6px; margin-bottom:8px; }
+.ai-dot { width:8px; height:8px; border-radius:50%; background:var(--primary); animation:pulse 2s infinite; }
+.ai-dot-text { font-size:11px; color:var(--primary); font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+.ai-text { font-size:14px; color:#d1fae5; line-height:1.7; }
+
+.price-block { display:flex; align-items:baseline; gap:12px; margin-bottom:20px; }
+.modal-price { font-size:34px; font-weight:800; color:var(--gold); }
+.modal-old-price { font-size:18px; color:#86efac80; text-decoration:line-through; }
+.save-badge { background:rgba(34,197,94,0.12); border:1px solid rgba(34,197,94,0.3); color:var(--primary); font-size:12px; font-weight:700; padding:4px 12px; border-radius:50px; }
+
+.features-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:20px; }
+.feat-item { background:var(--surface3); border:1px solid var(--border); border-radius:12px; padding:12px; display:flex; align-items:center; gap:8px; font-size:13px; color:#e2e8f0; transition:all 0.2s; }
+.feat-item:hover { border-color:rgba(34,197,94,0.3); background:rgba(34,197,94,0.04); }
+.feat-icon { color:var(--gold); font-size:18px; }
+
+/* 🧪 GLASSMORPHISM MODAL ACCORDION CTA PARADIGMS */
+.modal-cta { display:grid; grid-template-columns:1fr 1fr auto; gap:8px; }
+.btn-primary {
+  background: rgba(34, 197, 94, 0.15);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #fff; padding:15px; border-radius:14px;
+  font-family:inherit; font-size:15px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;
+  transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.btn-primary:hover { 
+  transform:translateY(-3px); 
+  background: rgba(34, 197, 94, 0.3);
+  border-color: rgba(34, 197, 94, 0.6);
+  box-shadow:0 0 22px rgba(34,197,94,0.4); 
+}
+
+.btn-wa { 
+  background: rgba(37, 211, 102, 0.15); 
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(37, 211, 102, 0.3);
+  color:#25d366; padding:15px 18px; border-radius:14px; cursor:pointer; font-size:22px; 
+  transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+}
+.btn-wa:hover { 
+  background: rgba(37, 211, 102, 0.3); 
+  border-color: rgba(37, 211, 102, 0.6);
+  color: #fff;
+  transform: translateY(-3px); 
+  box-shadow: 0 0 20px rgba(37,211,102,0.4); 
+}
+
+/* ── CHECKOUT ── */
+.checkout-wrap { max-width:760px; margin:0 auto; padding:24px 16px 40px; }
+.back-btn {
+  display:inline-flex; align-items:center; gap:6px; background:var(--surface3); border:1px solid var(--border);
+  color:var(--text); padding:10px 20px; border-radius:50px; cursor:pointer; font-family:inherit; font-size:14px; font-weight:600;
+  margin-bottom:24px; transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.back-btn:hover { border-color:var(--primary); color:#fff; background: var(--primary-dark); transform: translateX(-4px); }
+
+.checkout-card { background:var(--surface); border:1px solid var(--border); border-radius:24px; padding:24px; margin-bottom:16px; }
+.card-section-title { font-size:16px; font-weight:700; color:#fff; margin-bottom:18px; padding-bottom:12px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:8px; }
+.cart-item-row { display:flex; justify-content:space-between; align-items:flex-start; padding:14px 0; border-bottom:1px solid var(--border); }
+.cart-item-row:last-child { border-bottom:none; }
+.ci-name { font-size:14px; font-weight:700; color:#fff; margin-bottom:4px; }
+.ci-sub { font-size:12px; color:#86efac80; }
+.qty-row { display:flex; align-items:center; gap:8px; margin-top:10px; }
+
+.qty-btn { background:var(--surface3); border:1px solid var(--border); color:var(--text); width:30px; height:30px; border-radius:8px; cursor:pointer; font-size:16px; display:flex; align-items:center; justify-content:center; transition: all 0.2s; }
+.qty-btn:hover { background:var(--primary); color:#000; border-color:var(--primary); transform: scale(1.1); }
+.qty-val { font-size:15px; font-weight:700; min-width:24px; text-align:center; color:#fff; }
+.ci-price { font-size:18px; font-weight:800; color:var(--gold); text-align:right; }
+.remove-btn { display:block; font-size:11px; color:#f87171; cursor:pointer; margin-top:6px; background:none; border:none; font-family:inherit; transition: color 0.2s; }
+.remove-btn:hover { color: #ef4444; text-decoration: underline; }
+
+.form-group { margin-bottom:16px; }
+.form-label { font-size:12px; color:var(--primary); font-weight:700; letter-spacing:0.5px; display:block; margin-bottom:8px; text-transform:uppercase; }
+.form-control {
+  width:100%; padding:14px; background:var(--surface3); border:1px solid var(--border);
+  color:var(--text); border-radius:12px; font-family:inherit; font-size:14px; outline:none; transition:border-color 0.2s;
+}
+.form-control:focus { border-color:var(--primary); box-shadow:0 0 0 3px var(--primary-glow); }
+.bill-row { display:flex; justify-content:space-between; align-items:center; padding:10px 0; font-size:14px; }
+.bill-row.grand-row { font-size:22px; font-weight:800; color:var(--gold); padding-top:16px; border-top:1px solid var(--border); }
+.payment-card { background:rgba(34,197,94,0.05); border:1px dashed rgba(34,197,94,0.3); border-radius:12px; padding:14px 16px; font-size:13px; color:var(--primary); font-weight:600; margin-bottom:20px; }
+
+/* 🧪 GLASSMORPHISM FINAL FORM SUBMIT BUTTON */
+.order-btn {
+  width:100%; background: rgba(37, 211, 102, 0.15);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(37, 211, 102, 0.3);
+  color: #25d366; padding:16px; border-radius:14px;
+  font-family:inherit; font-size:16px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;
+  transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position:relative; overflow:hidden;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.order-btn::after {
+  content:''; position:absolute; top:0; left:-100%; width:50%; height:100%;
+  background:linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+  transform:skewX(-28deg); animation:buttonShine 3.5s infinite ease-in-out;
+}
+.order-btn:hover { 
+  transform:translateY(-3px); 
+  background: rgba(37, 211, 102, 0.3);
+  border-color: rgba(37, 211, 102, 0.6);
+  color: #fff;
+  box-shadow: 0 0 25px rgba(37,211,102,0.45); 
+}
+
+/* ── SUCCESS OVERLAY ── */
+.success-overlay { position:fixed; inset:0; background:rgba(3,7,18,0.96); backdrop-filter:blur(12px); display:flex; align-items:center; justify-content:center; z-index:3000; visibility:hidden; opacity:0; transition:opacity 0.35s; padding:20px; }
+.success-overlay.open { visibility:visible; opacity:1; }
+.success-box { background:var(--surface); border:1px solid rgba(34,197,94,0.3); border-radius:24px; padding:48px 32px; text-align:center; max-width:420px; width:100%; transform:scale(0.55) translateY(50px); opacity:0; }
+.success-overlay.open .success-box { animation: successPop 0.6s cubic-bezier(0.175,0.885,0.32,1.275) forwards; }
+@keyframes successPop { 0% { transform:scale(0.55) translateY(50px); opacity:0; } 100% { transform:scale(1) translateY(0); opacity:1; } }
+.success-ring { width:82px; height:82px; border-radius:50%; background:rgba(34,197,94,0.1); border:3px solid var(--primary); display:flex; align-items:center; justify-content:center; margin:0 auto 24px; font-size:38px; color:var(--primary); transform:scale(0); }
+.success-overlay.open .success-ring { animation:checkBounce 0.65s 0.25s cubic-bezier(0.175,0.885,0.32,1.35) both; }
+@keyframes checkBounce { 0% { transform:scale(0) rotate(-45deg); } 70% { transform:scale(1.22) rotate(10deg); } 100% { transform:scale(1) rotate(0deg); } }
+.success-title { font-size:24px; font-weight:800; color:#fff; margin-bottom:10px; }
+.success-sub { font-size:14px; color:#86efac; line-height:1.6; margin-bottom:32px; }
+
+/* ── TOAST ── */
+.toast-wrap { position:fixed; top:calc(var(--notice-h) + var(--nav-h) + 12px); right:16px; z-index:2500; display:flex; flex-direction:column; gap:8px; }
+.toast {
+  background:var(--surface3); border:1px solid var(--border-bright); color:var(--text);
+  padding:14px 18px; border-radius:14px; font-size:14px; font-weight:600;
+  transform:translateX(130%) scale(0.8); opacity:0;
+  transition:transform 0.42s cubic-bezier(0.175,0.885,0.32,1.275), opacity 0.3s;
+  display:flex; align-items:center; gap:8px; box-shadow:0 10px 28px rgba(0,0,0,0.45);
+}
+.toast.show { transform:translateX(0) scale(1); opacity:1; }
+
+/* ── FLOATING BUTTONS ── */
+.float-group { position:fixed; bottom:24px; right:20px; z-index:1100; display:flex; flex-direction:column; gap:10px; }
+.fab { width:54px; height:54px; border-radius:50%; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:22px; transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position:relative; }
+.fab-wa { background:#25d366; box-shadow:0 4px 18px rgba(37,211,102,0.42); }
+.fab-call { background:var(--blue); box-shadow:0 4px 18px rgba(59,130,246,0.42); }
+.fab-label { background:var(--surface3); border:1px solid var(--border); color:var(--text); padding:6px 12px; border-radius:8px; font-size:12px; font-weight:600; position:absolute; right:64px; top:50%; transform:translateY(-50%); opacity:0; pointer-events:none; transition:opacity 0.2s; white-space:nowrap; }
+.fab:hover .fab-label { opacity:1; }
+.fab:hover { transform:scale(1.15) translateY(-5px) rotate(8deg); filter: brightness(1.1); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+
+/* ── RIPPLE EFFECT ── */
+.ripple-host { position:relative; overflow:hidden; }
+.ripple { position:absolute; border-radius:50%; background:rgba(255,255,255,0.25); transform:scale(0); animation:rippleAnim 0.55s linear; pointer-events:none; }
+@keyframes rippleAnim { to { transform:scale(4); opacity:0; } }
+
+.page { display:none; }
+.page.active { display:block; }
+
+@media (max-width:540px) {
+  .product-grid { grid-template-columns:repeat(auto-fill,minmax(165px,1fr)); gap:12px; padding:0 12px; }
+  .card-img-wrap { height:155px; }
+  .card-body { padding:12px; }
+  .card-price { font-size:19px; }
+  .features-grid { grid-template-columns:1fr; }
+  .modal-cta { grid-template-columns:1fr auto; }
+  .tryon-title { font-size:16px; }
+  .tryon-desc { font-size:12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="notice-bar">
+  <div class="ticker-inner" id="ticker">
+    <span>🌿 যেকোনো ২টি সুপারফুড অর্ডারে হোম ডেলিভারি সম্পূর্ণ ফ্রি!</span>
+    <span>💎 কুপন কোড: ORGANIC10 ব্যবহার করে পান ফ্ল্যাট ১০% ইনস্ট্যান্ট ডিসকাউন্ট!</span>
+    <span>🧪 আমাদের প্রতিটি আইটেম ১০০% প্রিজারভে티브-মুক্ত এবং বিএসটিআই মানসম্পন্ন</span>
+    <span>⚡ ক্যাশ অন ডেলিভারি সুবিধা: পণ্য হাতে পেয়ে কোয়ালিটি দেখে মূল্য পরিশোধ করুন</span>
+  </div>
+</div>
+
+<header>
+  <div class="logo-wrap" onclick="showShop()">
+    <div class="logo-ring">🌿</div>
+    <div>
+      <div class="logo-text">অর্গানিকা</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <button class="icon-btn" id="searchToggleBtn" onclick="toggleSearch()" title="সার্চ পণ্য" aria-label="Search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+    <button class="cart-pill" onclick="showCheckout()">
+      🛒 কার্ট <span class="badge" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="search-slide" id="searchSlide">
+  <div class="neon-search-wrap" id="neonSearchWrap">
+    <div class="neon-search-ring"></div>
+    <div class="neon-search-border"></div>
+    <div class="neon-search-inner">
+      <div class="search-icon-wrap">
+        <svg class="search-icon-svg" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </div>
+      <input
+        type="search"
+        id="searchInput"
+        class="neon-search-input"
+        placeholder="মাক্কা, মরিঙ্গা বা পছন্দের সুপারফুড খুঁজুন..."
+        oninput="handleSearch()"
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <div class="result-chip" id="resultChip">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        <span id="resultCount">0</span> পণ্য
+      </div>
+    </div>
+  </div>
+  <div class="search-tags" id="searchTags">
+    <span class="search-tag" onclick="quickSearch('মাক্কা')">🌱 মাক্কা</span>
+    <span class="search-tag" onclick="quickSearch('মরিঙ্গা')">🍃 মরিঙ্গা</span>
+    <span class="search-tag" onclick="quickSearch('মধু')">🍯 মধু</span>
+    <span class="search-tag" onclick="quickSearch('বাদাম')">🥜 বাদাম</span>
+    <span class="search-tag" onclick="quickSearch('energy')">⚡ এনার্জি</span>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<div class="float-group">
+  <div class="fab fab-call" onclick="openCall()">
+    <span class="fab-label">কথা বলুন</span>📞
+  </div>
+  <div class="fab fab-wa" onclick="openWA()">
+    <span class="fab-label">WhatsApp সাপোর্ট</span>💬
+  </div>
+</div>
+
+<div id="shopPage" class="page active">
+  <section class="hero">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow-dot"></span>
+        ✨ 2026 প্রিমিয়াম গ্রেড হার্বাল ইমিউনিটি বুস্টার
+      </div>
+      <h1>প্রকৃতির সেরা উপাদানে<br><em>অনাবিল ও দীর্ঘস্থায়ী সুস্থতা</em></h1>
+      <p class="hero-sub">কোনো কেমিক্যাল বা কৃত্রিম উপাদান ছাড়াই প্রাকৃতিকভাবে স্ট্যামিনা ও রোগপ্রতিরোধ ক্ষমতা বৃদ্ধি করুন।</p>
+      <div class="hero-ctas">
+        <button class="btn-primary ripple-host" style="padding:12px 28px; border-radius:50px;" onclick="scrollToProducts(event)">সুপারফুডগুলো দেখুন →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="tryon-banner">
+    <span class="tryon-tag">ফ্রি গাইডেন্স</span>
+    <h3 class="tryon-title">🌿 ফ্রি আয়ুর্বেদিক剂量 ও সেবন বিধি গাইড</h3>
+    <p class="tryon-desc">আপনার শরীরের ওজন ও দৈনিক লাইফস্টাইলের উপর ভিত্তি করে মাক্কা ও মরিঙ্গা পাউডার খাওয়ার সঠিক নিয়ম ও ফ্রি ডায়েট চার্ট কনফার্ম করুন।</p>
+    <button class="tryon-btn" onclick="openAyurvedicConsultation()">📋 ফ্রি পরামর্শ ও ডায়েট চার্ট নিন</button>
+  </section>
+
+  <section class="trust-strip">
+    <div class="trust-item"><span class="trust-icon">🌱</span> ১০০% অর্গানিক সার্টিফাইড</div>
+    <div class="trust-item"><span class="trust-icon">🧪</span> নো-অ্যাডেড প্রিজারভে티브</div>
+    <div class="trust-item"><span class="trust-icon">🔄</span> ল্যাব টেস্টেড পিউরিটি</div>
+  </section>
+
+  <section class="cat-section">
+    <div class="section-label">প্রোডাক্ট ক্যাটাগরি</div>
+    <div class="cat-scroll" id="catScroll"></div>
+  </section>
+
+  <section class="products-section" id="productsSection">
+    <div class="section-header">
+      <div class="section-title">প্রাকৃতিক <span>সুপারফুড</span></div>
+      <div class="sort-wrap">
+        <select id="sortSelect" onchange="renderProducts()">
+          <option value="default">ডিফল্ট ফিল্টারিং</option>
+          <option value="low">মূল্য: কম থেকে বেশি</option>
+          <option value="high">মূল্য: বেশি থেকে কম</option>
+        </select>
+      </div>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+</div>
+
+<div id="checkoutPage" class="page">
+  <div class="checkout-wrap">
+    <button class="back-btn" onclick="showShop()">← কেনাকাটা চালিয়ে যান</button>
+    <div class="checkout-card">
+      <div class="card-section-title">🛒 আপনার কার্ট আইটেম</div>
+      <div id="cartItemsContainer"></div>
+      <div style="display:flex; gap:8px; margin-top:18px;">
+        <input type="text" id="couponInput" class="form-control" placeholder="কুপন কোড (যেমন: ORGANIC10)">
+        <button class="btn-primary" style="padding:0 20px; border-radius:12px;" onclick="applyCoupon()">প্রয়োগ</button>
+      </div>
+    </div>
+    <div class="checkout-card">
+      <div class="card-section-title">📊 পেমেন্ট সামারি</div>
+      <div class="bill-row"><span>সাবটোটাল মূল্য:</span><span id="billSubtotal">৳ ০</span></div>
+      <div class="bill-row"><span>ডেলিভারি চার্জ:</span><span id="billDelivery">৳ ০</span></div>
+      <div class="bill-row" id="discountRow" style="display:none; color:var(--primary); font-weight:700;"><span>কুপন ডিসকাউন্ট:</span><span id="billDiscount">-৳ ০</span></div>
+      <div class="bill-row grand-row"><span>সর্বমোট প্রদেয় বিল:</span><span id="billTotal">৳ ০</span></div>
+    </div>
+    <div class="checkout-card">
+      <div class="card-section-title">📋 ডেলিভারি শিপিং ফর্ম</div>
+      <form id="checkoutForm" onsubmit="handleOrderSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">আপনার পূর্ণ নাম *</label>
+          <input type="text" id="custName" class="form-control" placeholder="যেমন: সাজ্জাদ আলী" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">সক্রিয় মোবাইল নম্বর *</label>
+          <input type="tel" id="custPhone" class="form-control" placeholder="01XXXXXXXXX" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">ডেলিভারি ঠিকানা (জেলা সহ) *</label>
+          <textarea id="custAddress" class="form-control" rows="3" placeholder="গ্রাম/বাসা নং, রোড নং, থানা এবং জেলার নাম" required></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">বিশেষ কোনো স্বাস্থ্য লক্ষ্য বা অনুরোধ</label>
+          <input type="text" id="healthGoal" class="form-control" placeholder="যেমন: ওজন কমানো / ডায়াবেটিস ম্যানেজমেন্ট / এনার্জি বুস্ট (ঐচ্ছিক)">
+        </div>
+        <div class="payment-card">🤝 ক্যাশ অন ডেলিভারি: অর্ডার কনফার্ম করতে কোনো অগ্রিম পেমেন্টের প্রয়োজন নেই।</div>
+        <button type="submit" class="order-btn">⚡ অর্ডারটি হোয়াটসঅ্যাপে সাবমিট করুন</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="productModal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal(null,true)">✕</button>
+    <img src="" class="modal-main-img" id="modalImg" alt="">
+    <div class="modal-thumbs" id="modalThumbs"></div>
+    <div class="modal-body">
+      <div class="pill-row">
+        <div class="pill pill-cod">🌱 ১০০% অর্গানিক</div>
+        <div class="pill pill-delivery">⚡ প্রিমিয়াম এক্সপোর্ট গ্রেড</div>
+        <div class="pill pill-return">🔄 পিউরিটি গ্যারান্টি</div>
+      </div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <div class="modal-rating"><span class="stars">★★★★★</span> <span id="modalRatingText"></span></div>
+      <div class="price-block">
+        <span class="modal-price" id="modalPrice"></span>
+        <span class="modal-old-price" id="modalOldPrice"></span>
+        <span class="save-badge" id="modalSave"></span>
+      </div>
+      <div class="features-grid" id="modalFeatures"></div>
+      <div class="desc-box">
+        <div class="box-label">পণ্য পরিচিতি ও কার্যকারিতা</div>
+        <p class="desc-text" id="modalDesc"></p>
+      </div>
+      <div class="ai-box">
+        <div class="ai-header"><div class="ai-dot"></div><div class="ai-dot-text">ল্যাব টেস্ট ও নিউট্রিশন প্রোফাইল</div></div>
+        <p class="ai-text" id="modalAiText"></p>
+      </div>
+      <div class="modal-cta">
+        <button class="btn-order-now" id="modalOrderBtn">⚡ সরাসরি অর্ডার</button>
+        <button class="btn-cart" id="modalCartBtn">🛒 কার্ট</button>
+        <button class="btn-wa" onclick="quickWA()" title="WhatsApp অর্ডার">💬</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <div class="success-ring">✓</div>
+    <h3 class="success-title">অর্ডার রিকোয়েস্ট প্লেসড!</h3>
+    <p class="success-sub">আপনার অর্ডার ডিটেইলস সম্বলিত টেক্সটটি নিয়ে হোয়াটসঅ্যাপ চ্যাটটি ওপেন হচ্ছে। দয়া করে হোয়াটসঅ্যাপে সেন্ড বাটনে চাপ দিন।</p>
+    <button class="btn-primary" style="width:100%; border-radius:12px;" onclick="closeSuccess()">ঠিক আছে</button>
+  </div>
+</div>
+
+<script>
+// ── DATA ──
+const products = [
+  {
+    id:"ORG-101", name:"Premium Peruvian Black Maca Root Powder (Premium Energy Booster)",
+    category:"superfood", price:1450, oldPrice:1980, badge:"Most Popular", discount:"২৭% ছাড়",
+    rating:"৪.৯", revCount:"১৮৪",
+    images:["https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80","https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80"],
+    features:["🔥 প্রাকৃতিকভাবে স্ট্যামিনা ও এনার্জি বুস্ট করে","🧠 ব্রেইন মেমোরি ও ফোকাস বাড়াতে সাহায্য করে","🌱 ১০০% পিউর পেরুভিয়ান রুট এক্সট্রাক্ট"],
+    desc:"পেরুর আন্দিজ পর্বতমালার প্রিমিয়াম ব্ল্যাক মাক্কা রুট থেকে সংগৃহীত। এটি কোনো কৃত্রিম হরমোন ছাড়াই শরীরের কার্যক্ষমতা ও দীর্ঘস্থায়ী ক্লান্তি দূর করতে অত্যন্ত কার্যকরী ভেষজ সুপারফুড।",
+    aiText:"ল্যাব টেস্ট রিপোর্টে ৯৯.৮% পিউরিটি সার্টিফাইড। এতে রয়েছে উচ্চমাত্রার অ্যামিনো অ্যাসিড, জিঙ্ক এবং ম্যাকাউইনস (Macaenes) যা হরমোনাল ব্যালেন্স ঠিক রাখতে সাহায্য করে।"
+  },
+  {
+    id:"ORG-102", name:"Organic Moringa Leaf Powder (Premium Miracle Superfood)",
+    category:"superfood", price:490, oldPrice:650, badge:"Best Seller", discount:"২৫% ছাড়",
+    rating:"৪.৮", revCount:"৩১২",
+    images:["https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80"],
+    features:["🌿 ৩০০টিরও বেশি রোগের প্রাকৃতিক প্রতিষেধক","💪 ইমিউনিটি বা রোগপ্রতিরোধ ক্ষমতা বাড়ায়","🍃 প্রিমিয়াম এক্সপোর্ট গ্রেড সজনে পাতা চূর্ণ"],
+    desc:"প্রকৃতির মাল্টিভিটামিন খ্যাত মরিঙ্গা পাউডার। এতে কমলার চেয়ে ৭ গুণ বেশি ভিটামিন সি এবং দুধের চেয়ে ৪ গুণ বেশি ক্যালসিয়াম রয়েছে।",
+    aiText:"১০০% হাইজেনিক উপায়ে শ্যাডো-ড্রাইড (Shadow-Dried) করা। বিএসটিআই (BSTI) মানদণ্ড অনুযায়ী কোনো প্রকার ধুলোবালি বা কেমিক্যাল ছাড়াই প্যাকড।"
+  },
+  {
+    id:"ORG-103", name:"Premium Sundarbans Raw Honey (১০০% খাঁটি বনের মধু)",
+    category:"honey-nuts", price:950, oldPrice:1200, badge:"100% Pure", discount:"২১% ছাড়",
+    rating:"৫.০", revCount:"৯৬",
+    images:["https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=600&q=80"],
+    features:["🐝 সুন্দরবনের খাঁটি খলিসা ফুলের মধু","🍯 কোনো প্রকার আর্টিফিশিয়াল সুগার বা প্রসেসিং মুক্ত","⚡ তাৎক্ষণিক শক্তি যোগায় ও ঠান্ডা-কাশি উপশম করে"],
+    desc:"সরাসরি সুন্দরবনের মৌয়ালদের থেকে সংগৃহীত কাঁচা ও অপরিশোধিত মধু। প্রাকৃতিক এনজাইম ও পুষ্টিগুণে ভরপুর।",
+    aiText:"ল্যাব টেস্টে ওয়াটার কন্টেন্ট এবং সুক্রোজ লেভেল আন্তর্জাতিক স্ট্যান্ডার্ড সীমার মধ্যে প্রমাণিত। কোনো হিটিং প্রসেস করা হয়নি।"
+  },
+  {
+    id:"ORG-104", name:"Premium Shahi Halwa & Energy Nuts Mix (স্ট্যামিনা বুস্টার)",
+    category:"honey-nuts", price:1350, oldPrice:1850, badge:"Premium Quality", discount:"২৭% ছাড়",
+    rating:"৪.৯", revCount:"১৪২",
+    images:["https://images.unsplash.com/photo-1536510233921-8e5043fce771?auto=format&fit=crop&w=600&q=80"],
+    features:["🥜 ২০টিরও বেশি premium বাদাম ও ড্রাই ফ্রুটস","🍯 আল-শিফা ও মাবরুম খেজুরের মিশ্রণ","🔋 দুর্বলতা দূর করে ইনস্ট্যান্ট ক্যালরি বুস্ট"],
+    desc:"কাজু, পেস্তা, কাঠবাদাম, আখরোট, ত্বীন ফল ও প্রিমিয়াম মধুর এক দুর্দান্ত রাজকীয় মিশ্রণ।",
+    aiText:"শতভাগ ফাঙ্গাস-মুক্ত এবং হাইড্রেটেড প্রসেসিং। ভিটামিন ই, ওমেগা-৩ ফ্যাটি অ্যাসিড এবং ওমেগা-৬ সমৃদ্ধ।"
+  }
+];
+
+let cart = [], activeCategory = "all", appliedCoupon = null, currentSelectedProductId = null;
+const whatsappNumber = "8801680020904";
+const hotlineNumber   = "01680020904";
+const categories = [
+  { id:"all", name:"সব আইটেম" },
+  { id:"superfood", name:"সুপারফুড" },
+  { id:"honey-nuts", name:"মধু ও নাটস" }
+];
+
+// ── SOUND ──
+function playTone(type) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    if (type === 'click') {
+      osc.type='sine'; osc.frequency.value=580; gain.gain.value=0.12;
+      osc.start(); gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime+0.12); osc.stop(ctx.currentTime+0.12);
+    } else if (type === 'success') {
+      osc.type='triangle'; osc.frequency.setValueAtTime(523.25, ctx.currentTime); gain.gain.value=0.15;
+      osc.start(); osc.frequency.setValueAtTime(659.25, ctx.currentTime+0.1);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime+0.35); osc.stop(ctx.currentTime+0.35);
+    } else if (type === 'neon') {
+      osc.type='sine'; osc.frequency.setValueAtTime(660, ctx.currentTime); gain.gain.value=0.07;
+      osc.start(); osc.frequency.linearRampToValueAtTime(880, ctx.currentTime+0.1);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.22); osc.stop(ctx.currentTime+0.22);
+    }
+  } catch(e) {}
+}
+
+// ── RIPPLE ──
+function addRipple(btn, event) {
+  const rect = btn.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height) * 2;
+  const x = (event.clientX - rect.left) - size/2;
+  const y = (event.clientY - rect.top)  - size/2;
+  const ripple = document.createElement('span');
+  ripple.className = 'ripple';
+  ripple.style.cssText = `width:${size}px;height:${size}px;left:${x}px;top:${y}px;`;
+  btn.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 600);
+}
+document.addEventListener('click', e => {
+  const host = e.target.closest('.ripple-host');
+  if (host) {
+    addRipple(host, e);
+    playTone('click');
+  }
+});
+
+// ── INIT ──
+document.addEventListener("DOMContentLoaded", () => {
+  initHeroCanvas();
+  renderCategories();
+  renderProducts();
+  updateCartBadge();
+});
+
+// ── HERO CANVAS ──
+function initHeroCanvas() {
+  const canvas = document.getElementById("heroCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  let particles = [];
+  function resize() { canvas.width = canvas.parentElement.offsetWidth; canvas.height = canvas.parentElement.offsetHeight; }
+  window.addEventListener("resize", resize); resize();
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height + canvas.height;
+      this.radius = Math.random() * 3 + 0.8;
+      this.speedY = Math.random() * -0.7 - 0.2;
+      this.speedX = Math.random() * 0.5 - 0.25;
+      this.opacity = Math.random() * 0.55 + 0.08;
+    }
+    update() {
+      this.y += this.speedY; this.x += this.speedX;
+      if (this.y < -10) this.reset();
+    }
+    draw() {
+      ctx.beginPath(); ctx.arc(this.x, this.y, this.radius, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(34,197,94,${this.opacity})`; ctx.fill();
+    }
+  }
+  for (let i = 0; i < 48; i++) particles.push(new Particle());
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+// ── CATEGORIES ──
+function renderCategories() {
+  const container = document.getElementById("catScroll");
+  container.innerHTML = categories.map(cat => {
+    let count = cat.id==="all" ? products.length : products.filter(p=>p.category===cat.id).length;
+    return `<div class="cat-pill ${activeCategory===cat.id?'active':''}" onclick="setCategory('${cat.id}')">${cat.name} <span style="opacity:0.65; font-size:12px;">${count}</span></div>`;
+  }).join('');
+}
+
+// ── PRODUCTS ──
+function renderProducts() {
+  const grid = document.getElementById("productGrid");
+  const q = (document.getElementById("searchInput").value || "").toLowerCase();
+  const sortBy = document.getElementById("sortSelect").value;
+  let filtered = products.filter(p => {
+    const matchesCat = activeCategory==="all" || p.category===activeCategory;
+    const matchesSearch = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+    return matchesCat && matchesSearch;
+  });
+  if (sortBy==="low") filtered.sort((a,b)=>a.price-b.price);
+  else if (sortBy==="high") filtered.sort((a,b)=>b.price-a.price);
+
+  const chip = document.getElementById("resultChip");
+  if (q && chip) {
+    chip.querySelector("#resultCount").textContent = filtered.length;
+    chip.classList.add("show");
+  } else if (chip) {
+    chip.classList.remove("show");
+  }
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px;color:var(--muted);">দুঃখিত, কোনো প্রোডাক্ট পাওয়া যায়নি!</div>`;
+    return;
+  }
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card ripple-host" id="card-${p.id}">
+      <div class="card-img-wrap" onclick="openModal('${p.id}')">
+        ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ""}
+        <img src="${p.images[0]}" class="card-img" alt="${p.name}" loading="lazy">
+        <div class="card-overlay"></div>
+        <span class="discount-chip">${p.discount}</span>
+      </div>
+      <div class="card-body">
+        <div class="card-rating">★ ${p.rating} <span class="rev-count">(${p.revCount} রিভিউ)</span></div>
+        <h4 class="card-name" onclick="openModal('${p.id}')">${p.name}</h4>
+        <div class="price-row">
+          <span class="card-price">৳${p.price}</span>
+          <span class="card-old-price">৳${p.oldPrice}</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn-order-now ripple-host" onclick="orderNowDirect('${p.id}')">⚡ সরাসরি অর্ডার</button>
+          <div class="action-row-split">
+            <button class="btn-cart ripple-host" onclick="addToCart('${p.id}')">🛒 কার্ট</button>
+            <button class="btn-eye" onclick="openModal('${p.id}')">👁️</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  filtered.forEach((p, i) => {
+    const card = document.getElementById(`card-${p.id}`);
+    if (card) setTimeout(() => card.classList.add("visible"), 60 + i * 80);
+  });
+}
+
+function setCategory(catId) { activeCategory = catId; renderCategories(); renderProducts(); }
+function scrollToProducts(e) { document.getElementById("productsSection").scrollIntoView({ behavior:'smooth' }); }
+
+// ── SEARCH ──
+function toggleSearch() {
+  const slide = document.getElementById("searchSlide");
+  const isOpen = slide.classList.toggle("open");
+  if (isOpen) {
+    playTone('neon');
+    setTimeout(() => document.getElementById("searchInput").focus(), 380);
+  } else {
+    document.getElementById("searchInput").value = "";
+    document.getElementById("resultChip").classList.remove("show");
+    renderProducts();
+  }
+}
+
+function handleSearch() { renderProducts(); }
+function quickSearch(term) {
+  playTone('neon');
+  const input = document.getElementById("searchInput");
+  input.value = term;
+  input.focus();
+  handleSearch();
+}
+
+// ── CART & TOASTS ──
+function showToast(msg) {
+  const wrap = document.getElementById("toastWrap");
+  const t = document.createElement("div");
+  t.className = "toast"; t.innerHTML = `🌿 <span>${msg}</span>`;
+  wrap.appendChild(t);
+  setTimeout(() => t.classList.add("show"), 10);
+  setTimeout(() => { t.classList.remove("show"); setTimeout(() => t.remove(), 380); }, 2600);
+}
+
+function addToCart(id) {
+  const prod = products.find(p=>p.id===id);
+  const ex = cart.find(i=>i.id===id);
+  if (ex) ex.qty++; else cart.push({...prod, qty:1});
+  updateCartBadge();
+  showToast(`${prod.name.substring(0,22)}... কার্টে যোগ হয়েছে!`);
+}
+
+function orderNowDirect(id) {
+  const prod = products.find(p=>p.id===id);
+  cart = [{...prod, qty:1}];
+  updateCartBadge();
+  showCheckout();
+}
+
+function updateCartBadge() {
+  const badge = document.getElementById("cartCount");
+  badge.textContent = cart.reduce((a,i)=>a+i.qty, 0);
+  badge.classList.add("pop");
+  setTimeout(() => badge.classList.remove("pop"), 450);
+}
+
+// ── PAGES ──
+function showShop() {
+  document.getElementById("checkoutPage").classList.remove("active");
+  document.getElementById("shopPage").classList.add("active");
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function showCheckout() {
+  if (!cart.length) { showToast("আপনার কার্টটি খালি! অনুগ্রহ করে পণ্য যোগ করুন।"); return; }
+  document.getElementById("shopPage").classList.remove("active");
+  document.getElementById("checkoutPage").classList.add("active");
+  window.scrollTo({top:0, behavior:'smooth'});
+  renderCartItems(); calculateBill();
+}
+
+// ── CHECKOUT ──
+function renderCartItems() {
+  document.getElementById("cartItemsContainer").innerHTML = cart.map(item => `
+    <div class="cart-item-row">
+      <div>
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-sub">মূল্য: ৳${item.price}</div>
+        <div class="qty-row">
+          <button class="qty-btn" onclick="updateQty('${item.id}',-1)">-</button>
+          <span class="qty-val">${item.qty}</span>
+          <button class="qty-btn" onclick="updateQty('${item.id}',1)">+</button>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div class="ci-price">৳${item.price*item.qty}</div>
+        <button class="remove-btn" onclick="removeFromCart('${item.id}')">✕ মুছে ফেলুন</button>
+      </div>
+    </div>
+  `).join('');
+}
+function updateQty(id, d) {
+  const item = cart.find(i=>i.id===id); if (!item) return;
+  item.qty += d;
+  if (item.qty <= 0) { removeFromCart(id); return; }
+  renderCartItems(); calculateBill(); updateCartBadge();
+}
+function removeFromCart(id) {
+  cart = cart.filter(i=>i.id!==id); updateCartBadge();
+  if (!cart.length) { showShop(); showToast("কার্ট খালি হওয়ায় শপ পেজে রিডাইরেক্ট করা হয়েছে।"); }
+  else { renderCartItems(); calculateBill(); }
+}
+function calculateBill() {
+  const subtotal = cart.reduce((a,i)=>a+(i.price*i.qty), 0);
+  const totalItems = cart.reduce((a,i)=>a+i.qty, 0);
+  const delivery = totalItems>=2 ? 0 : 60;
+  const discount = appliedCoupon==="ORGANIC10" ? Math.round(subtotal*0.10) : 0;
+  const total = subtotal + delivery - discount;
+  document.getElementById("billSubtotal").textContent = `৳ ${subtotal}`;
+  document.getElementById("billDelivery").textContent = delivery===0 ? "ফ্রি" : `৳ ${delivery}`;
+  const dr = document.getElementById("discountRow");
+  dr.style.display = discount>0 ? "flex" : "none";
+  if (discount>0) document.getElementById("billDiscount").textContent = `-৳ ${discount}`;
+  document.getElementById("billTotal").textContent = `৳ ${total}`;
+}
+function applyCoupon() {
+  const code = document.getElementById("couponInput").value.trim().toUpperCase();
+  if (code==="ORGANIC10") { appliedCoupon="ORGANIC10"; showToast("অভিনন্দন! ১০% ডিসকাউন্ট কুপন সফলভাবে প্রয়োগ হয়েছে।"); calculateBill(); }
+  else if (!code) showToast("দয়া করে কুপন কোড লিখুন।");
+  else showToast("দুঃখিত! ভুল কুপন কোড।");
+}
+
+// ── MODAL ──
+function openModal(id) {
+  currentSelectedProductId = id;
+  const p = products.find(i=>i.id===id); if (!p) return;
+  document.getElementById("modalImg").src = p.images[0];
+  document.getElementById("modalTitle").textContent = p.name;
+  document.getElementById("modalRatingText").textContent = `${p.rating} (${p.revCount} কাস্টমার রিভিউ)`;
+  document.getElementById("modalPrice").textContent = `৳${p.price}`;
+  document.getElementById("modalOldPrice").textContent = `৳${p.oldPrice}`;
+  document.getElementById("modalSave").textContent = `সেভ ${p.discount}`;
+  document.getElementById("modalDesc").textContent = p.desc;
+  document.getElementById("modalAiText").textContent = p.aiText;
+  document.getElementById("modalFeatures").innerHTML = p.features.map(f=>`<div class="feat-item"><span class="feat-icon">✔</span> ${f}</div>`).join('');
+  const thumbs = document.getElementById("modalThumbs");
+  if (p.images.length>1) {
+    thumbs.style.display="flex";
+    thumbs.innerHTML = p.images.map((img,i)=>`<img src="${img}" class="thumb ${i===0?'active':''}" onclick="changeModalImg(this,'${img}')" alt="">`).join('');
+  } else { thumbs.style.display="none"; }
+  document.getElementById("modalCartBtn").onclick = () => { addToCart(p.id); closeModal(null,true); };
+  document.getElementById("modalOrderBtn").onclick = () => { closeModal(null,true); orderNowDirect(p.id); };
+  document.getElementById("productModal").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function changeModalImg(el, src) {
+  document.getElementById("modalImg").src = src;
+  document.querySelectorAll(".thumb").forEach(t=>t.classList.remove("active"));
+  el.classList.add("active");
+}
+function closeModal(e, force=false) {
+  if (force || (e && e.target.classList.contains("overlay"))) {
+    document.getElementById("productModal").classList.remove("open");
+    document.body.style.overflow = "auto";
+  }
+}
+
+// ── ORDER SUBMIT ──
+function handleOrderSubmit(event) {
+  event.preventDefault(); playTone('success');
+  const name = document.getElementById("custName").value.trim();
+  const phone = document.getElementById("custPhone").value.trim();
+  const address = document.getElementById("custAddress").value.trim();
+  const healthGoal = document.getElementById("healthGoal").value.trim();
+  const subtotal = cart.reduce((a,i)=>a+(i.price*i.qty),0);
+  const totalItems = cart.reduce((a,i)=>a+i.qty,0);
+  const delivery = totalItems>=2?0:60;
+  const discount = appliedCoupon==="ORGANIC10" ? Math.round(subtotal*0.10) : 0;
+  const total = subtotal+delivery-discount;
+  let msg = `*🌿 নতুন সুপারফুড অর্ডার রিকোয়েস্ট (অর্গানিকা)*\n`;
+  msg += `----------------------------------------\n`;
+  msg += `*👤 নাম:* ${name}\n*📞 মোবাইল:* ${phone}\n*📍 ঠিকানা:* ${address}\n`;
+  if (healthGoal) msg += `*🎯 লক্ষ্য:* ${healthGoal}\n`;
+  msg += `----------------------------------------\n*📦 আইটেম:*\n`;
+  cart.forEach((item,i) => { msg += `${i+1}. ${item.name} x ${item.qty} = ৳${item.price*item.qty}\n`; });
+  msg += `----------------------------------------\n*💵 সাবটোটাল:* ৳${subtotal}\n*🚚 ডেলিভারি:* ${delivery===0?"ফ্রি":`৳${delivery}`}\n`;
+  if (discount>0) msg += `*💎 ডিসকাউন্ট:* -৳${discount}\n`;
+  msg += `*💰 সর্বমোট:* ৳${total}\n\n*🤝 পেমেন্ট:* ক্যাশ অন ডেলিভারি`;
+  const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
+  document.getElementById("successOverlay").classList.add("open");
+  setTimeout(() => window.open(url,'_blank'), 2500);
+}
+function closeSuccess() {
+  document.getElementById("successOverlay").classList.remove("open");
+  cart=[]; appliedCoupon=null;
+  document.getElementById("checkoutForm").reset();
+  updateCartBadge(); showShop();
+}
+function quickWA() {
+  if (!currentSelectedProductId) return;
+  const p = products.find(i=>i.id===currentSelectedProductId);
+  const msg = `*🌿 অর্গানিকা কুইক অর্ডার*\n\n*প্রোডাক্ট:* ${p.name}\n*মূল্য:* ৳${p.price}\n\nদয়া করে অর্ডারটি কনফার্ম করতে সাহায্য করুন।`;
+  window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+function openAyurvedicConsultation() {
+  const msg = `*🌿 ফ্রি আয়ুর্বেদিক ডোজ ও ডায়েট চার্ট পরামর্শ*\n\nহ্যালো অর্গানিকা টিম, আমি মাক্কা/মরিঙ্গা সুপারফুডের সঠিক সেবন বিধি ও ফ্রি ডায়েট চার্ট গাইডলাইন পেতে চাই।`;
+  window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+function openWA() { window.open(`https://wa.me/${whatsappNumber}`,'_blank'); }
+function openCall() { window.location.href = `tel:${hotlineNumber}`; }
+</script>
+</body>
+</html>
